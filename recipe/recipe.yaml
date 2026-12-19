@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: fastjet
-  version: "3.5.2.0"
+  version: "3.5.3.0"
   # pinned fastjet_cxx version is always the 3 highest version numbers of fastjet
   fastjet_cxx_version: ${{ ((version | split('.') | list)[:3] | join('.')) }}
   # check alignment with https://github.com/scikit-hep/fastjet and https://github.com/cms-externals/fastjet-contrib
@@ -14,10 +14,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/f/fastjet/fastjet-${{ version }}.tar.gz
-  sha256: 4f01dcf8c42031efe680d74d4a3d0c2301d99c46dbea21d81d9b8006865b81b7
+  sha256: d4a376c3afba5a715ad9d0b19b5dd777f7b35b8cef0350b17afea737b0bc2b3b
 
 build:
-  number: 1
+  number: 0
   script:
     # fail if fastjet_contrib_version has drifted from the fjcontrib bundled in the PyPI sdist
     - ${{ PYTHON }} -c "import pathlib,sys; v=pathlib.Path('extern/fastjet-contrib/VERSION').read_text().strip(); sys.exit(None if v=='${{ fastjet_contrib_version }}' else 'sdist bundles fjcontrib '+v)"
@@ -71,6 +71,7 @@ tests:
         - fastjet._singleevent
         - fastjet._swig
         - fastjet._utils
+        - fastjet.contrib
         - fastjet.version
   - python:
       imports:
