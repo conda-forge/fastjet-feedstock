@@ -71,6 +71,7 @@ tests:
         - fastjet._singleevent
         - fastjet._swig
         - fastjet._utils
+        - fastjet.contrib
         - fastjet.version
   - python:
       imports:
