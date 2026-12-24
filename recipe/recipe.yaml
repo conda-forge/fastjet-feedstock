@@ -17,7 +17,7 @@ source:
   sha256: d4a376c3afba5a715ad9d0b19b5dd777f7b35b8cef0350b17afea737b0bc2b3b
 
 build:
-  number: 0
+  number: 1
   script:
     # fail if fastjet_contrib_version has drifted from the fjcontrib bundled in the PyPI sdist
     - ${{ PYTHON }} -c "import pathlib,sys; v=pathlib.Path('extern/fastjet-contrib/VERSION').read_text().strip(); sys.exit(None if v=='${{ fastjet_contrib_version }}' else 'sdist bundles fjcontrib '+v)"
